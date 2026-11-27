@@ -6,7 +6,10 @@ const app = express();
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:5174', // Included your current frontend port
-  'https://arzicodesite.vercel.app'
+  'https://arzicode.vercel.app',
+  'https://arzicodesite.vercel.app',
+  'https://arzicode.com',
+  'https://www.arzicode.com'
 ];
 
 app.use(cors({
