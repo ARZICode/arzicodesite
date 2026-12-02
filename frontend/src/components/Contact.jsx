@@ -40,7 +40,6 @@ export default function Contact() {
       <div className="section-container">
         <div className="contact-grid">
           <div className="contact-info" data-reveal="left">
-            <span className="contact-badge">Start Your Project</span>
             <h2>Let's build something exceptional together.</h2>
             <p>
               Have a web application idea, e-commerce platform, or custom business management system in mind? Get in touch with our engineering team.
