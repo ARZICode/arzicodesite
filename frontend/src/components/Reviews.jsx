@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { API_BASE_URL } from '../../config';
+import Circuit from './Circuit';
 import './Reviews.css';
 
 export default function Reviews() {
@@ -28,8 +29,9 @@ export default function Reviews() {
 
   return (
     <section id="reviews" className="reviews-section">
+      <Circuit theme="dark" />
       <div className="section-container">
-        <div className="section-header">
+        <div className="section-header" data-reveal>
           <h2>Client Testimonials</h2>
           <p>What our partners and clients say about collaborating with ARZICode.</p>
         </div>
@@ -56,9 +58,8 @@ export default function Reviews() {
       </div>
 
       {!loading && !error && reviews.length > 0 && (
-        <div className="reviews-marquee-container">
+        <div className="reviews-marquee-container" data-reveal>
           <div className="reviews-track">
-            {/* Render reviews twice to create a seamless infinite loop */}
             {[...reviews, ...reviews].map((review, index) => (
               <div className="review-card" key={`${review.id}-${index}`}>
                 <div className="review-quote-icon">“</div>

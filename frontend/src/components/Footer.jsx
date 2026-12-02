@@ -1,4 +1,5 @@
 import React from 'react';
+import Circuit from './Circuit';
 import './Footer.css';
 
 export default function Footer() {
@@ -6,6 +7,7 @@ export default function Footer() {
 
   return (
     <footer className="footer">
+      <Circuit theme="dark" />
       <div className="section-container">
         <div className="footer-grid">
           <div className="footer-brand">

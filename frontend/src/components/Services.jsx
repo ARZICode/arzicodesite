@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { API_BASE_URL } from '../../config';
+import Circuit from './Circuit';
 import './Services.css';
 
 export default function Services() {
@@ -28,8 +29,9 @@ export default function Services() {
 
   return (
     <section id="services" className="services-section">
+      <Circuit theme="dark" />
       <div className="section-container">
-        <div className="section-header">
+        <div className="section-header" data-reveal>
           <h2>Our Professional Services</h2>
           <p>Tailored digital solutions built to elevate your enterprise.</p>
         </div>
@@ -56,8 +58,13 @@ export default function Services() {
 
         {!loading && !error && services.length > 0 && (
           <div className="services-grid">
-            {services.map((service) => (
-              <div className="service-card" key={service.id}>
+            {services.map((service, idx) => (
+              <div
+                className="service-card"
+                key={service.id}
+                data-reveal
+                style={{ '--reveal-delay': `${(idx % 3) * 0.08}s` }}
+              >
                 {service.image_url ? (
                   <div className="service-image-wrapper">
                     <img src={service.image_url} alt={service.title} />
@@ -78,17 +85,17 @@ export default function Services() {
                     <div className="service-tags">
                       <strong>What You Get:</strong>
                       <div className="tag-list">
-                        {service.what_you_get.map((item, idx) => (
-                          <span className="tag" key={idx}>{item}</span>
+                        {service.what_you_get.map((item, itemIdx) => (
+                          <span className="tag" key={itemIdx}>{item}</span>
                         ))}
                       </div>
                     </div>
                   )}
 
                   <div className="service-action-btn">
-                   <a href="#contact" className="service-action-btn">
-  {service.action_text || 'Get Started'} ↗
-</a>
+                    <a href="#contact" className="service-action-btn">
+                      {service.action_text || 'Get Started'} ↗
+                    </a>
                   </div>
                 </div>
               </div>

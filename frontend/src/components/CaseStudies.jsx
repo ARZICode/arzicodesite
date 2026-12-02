@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { API_BASE_URL } from '../../config';
+import Circuit from './Circuit';
 import './CaseStudies.css';
 
 export default function CaseStudies() {
@@ -28,8 +29,9 @@ export default function CaseStudies() {
 
   return (
     <section id="case-studies" className="case-studies-section">
+      <Circuit theme="light" />
       <div className="section-container">
-        <div className="section-header">
+        <div className="section-header" data-reveal>
           <h2>Featured Case Studies & Projects</h2>
           <p>Explore our recent digital engineering triumphs and bespoke implementations.</p>
         </div>
@@ -56,8 +58,13 @@ export default function CaseStudies() {
 
         {!loading && !error && projects.length > 0 && (
           <div className="case-studies-grid">
-            {projects.map((project) => (
-              <div className="project-card" key={project.id}>
+            {projects.map((project, idx) => (
+              <div
+                className="project-card"
+                key={project.id}
+                data-reveal
+                style={{ '--reveal-delay': `${(idx % 3) * 0.08}s` }}
+              >
                 {project.image_url ? (
                   <div className="project-image">
                     <img src={project.image_url} alt={project.title} />
@@ -72,7 +79,7 @@ export default function CaseStudies() {
                   </div>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  
+
                   {project.results_summary && (
                     <div className="results-box">
                       <strong>Impact / Results:</strong>

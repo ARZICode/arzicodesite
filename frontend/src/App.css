@@ -1,77 +1,15 @@
-/* ==================== ARZICode.lb SHARED STYLES ====================
-   Every section (Navbar, Hero, WhyUs, Services, CaseStudies, Reviews,
-   Contact, Footer) is styled by its own component CSS file. The old
-   duplicate section rules were removed from here because they conflicted
-   with those files. Only shared tokens and shared layout helpers remain. */
+/* App-level styles only. Shared section layout lives in index.css,
+   and each section is styled by its own component CSS file. */
 
 :root {
-  --sage-cream: #E2EAD6;
+  
+  --sage-cream: #E6EEE4;
   --muted-sage: #A7BFA6;
-  --cedar-green: #4F7A5B;
-  --forest-green: #2E5B3F;
-  --deep-forest: #1B3D2A;
-  --almost-black: #0D2016;
+  --cedar-green: #0B7A43;
+  --forest-green: #14532D;
+  --deep-forest: #0F3A1F;
+  --almost-black: #07210F;
 }
-
-/* APP WRAPPER */
-.arzicode-app {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  overflow-x: clip;
-}
-
-/* SHARED CONTAINERS */
-.container {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-
-.section-container {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-/* SHARED SECTION HEADER (used by WhyUs, Services, CaseStudies, Reviews) */
-.section-header {
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto 4rem auto;
-}
-
-.section-header h2 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: var(--color-deep-forest);
-  margin-bottom: 1rem;
-  letter-spacing: -0.5px;
-  line-height: 1.2;
-  overflow-wrap: break-word;
-}
-
-.section-header p {
-  color: var(--color-forest);
-  font-size: 1.1rem;
-}
-
-@media (max-width: 600px) {
-  .section-header {
-    margin-bottom: 2.5rem;
-  }
-  .section-header h2 {
-    font-size: 1.85rem;
-  }
-  .section-header p {
-    font-size: 1rem;
-  }
-}
-/* ==================== ARZICode.lb APP-LEVEL STYLES ====================
-   Every section is styled by its own component CSS file, and the shared
-   section layout (.section-container, .section-header) lives in index.css. */
-
 
 .arzicode-app {
   width: 100%;

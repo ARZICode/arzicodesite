@@ -1,0 +1,57 @@
+.az-circuit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+  overflow: hidden;
+  contain: strict;
+}
+
+.az-circuit--light {
+  opacity: 0.5;
+}
+
+.az-circuit__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.az-circuit__pulse {
+  stroke-dasharray: 8 92;
+  stroke-dashoffset: 8;
+  animation: az-circuit-run linear infinite;
+}
+
+.az-circuit__node {
+  opacity: 0;
+  animation: az-circuit-blink linear infinite;
+}
+
+@keyframes az-circuit-run {
+  to {
+    stroke-dashoffset: -92;
+  }
+}
+
+@keyframes az-circuit-blink {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .az-circuit {
+    display: none;
+  }
+}
